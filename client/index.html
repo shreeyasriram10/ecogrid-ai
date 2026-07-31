@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⚡ EcoGrid AI - Renewable Energy Optimization SaaS Platform</title>
+  <meta name="description" content="AI-powered renewable energy forecasting, battery energy storage optimization, smart microgrid load balancing, and carbon reduction platform.">
+  
+  <!-- CSS Dependencies -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/digital-twin.css">
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div id="app">
+    <!-- Navigation Header -->
+    <header class="navbar">
+      <a href="#" class="brand-logo">
+        <div class="logo-icon">⚡</div>
+        <span>EcoGrid <span>AI</span></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#" class="nav-link active" data-tab="dashboard">Dashboard</a></li>
+        <li><a href="#" class="nav-link" data-tab="digital-twin">Digital Twin 3D</a></li>
+        <li><a href="#" class="nav-link" data-tab="ai-workbench">AI Forecast Workbench</a></li>
+        <li><a href="#" class="nav-link" data-tab="battery">BESS Storage</a></li>
+        <li><a href="#" class="nav-link" data-tab="analytics">Analytics & Reports</a></li>
+        <li><a href="#" class="nav-link" data-tab="admin">Admin Panel</a></li>
+        <li><a href="#" class="nav-link" data-tab="references">References & Data</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">☀️ Light Mode</button>
+        <button id="open-login-btn" class="btn-primary">
+          <span id="user-profile-badge">Sign In</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="dashboard-container">
+      
+      <!-- Top KPI Row -->
+      <section class="kpi-grid">
+        <div class="glass-card kpi-card">
+          <div class="kpi-header">
+            <span>Solar Generation</span>
+            <div class="kpi-icon" style="background: rgba(255, 234, 0, 0.15); color: #ffea00;">☀️</div>
+          </div>
+          <div class="kpi-value" id="kpi-solar-val">24.8 MW</div>
+          <div class="kpi-sub"><span>▲ 4.2%</span> vs yesterday</div>
+        </div>
+
+        <div class="glass-card kpi-card">
+          <div class="kpi-header">
+            <span>Wind Power Yield</span>
+            <div class="kpi-icon" style="background: rgba(0, 229, 255, 0.15); color: #00e5ff;">💨</div>
+          </div>
+          <div class="kpi-value" id="kpi-wind-val">18.3 MW</div>
+          <div class="kpi-sub"><span>▲ 8.1%</span> high gust speed</div>
+        </div>
+
+        <div class="glass-card kpi-card">
+          <div class="kpi-header">
+            <span>BESS Battery State</span>
+            <div class="kpi-icon" style="background: rgba(0, 230, 118, 0.15); color: #00e676;">🔋</div>
+          </div>
+          <div class="kpi-value" id="kpi-bess-val">78.4%</div>
+          <div class="kpi-sub"><span>Discharging</span> @ 420 kW</div>
+        </div>
+
+        <div class="glass-card kpi-card">
+          <div class="kpi-header">
+            <span>Grid Peak Demand</span>
+            <div class="kpi-icon" style="background: rgba(255, 23, 68, 0.15); color: #ff1744;">📈</div>
+          </div>
+          <div class="kpi-value" id="kpi-demand-val">45.2 MW</div>
+          <div class="kpi-sub" style="color: var(--text-muted);">Capacity: 65.0 MW</div>
+        </div>
+
+        <div class="glass-card kpi-card">
+          <div class="kpi-header">
+            <span>Renewable Mix %</span>
+            <div class="kpi-icon" style="background: rgba(0, 242, 254, 0.15); color: #00f2fe;">🌿</div>
+          </div>
+          <div class="kpi-value" id="kpi-renew-share">95.3%</div>
+          <div class="kpi-sub"><span class="badge-pill status-optimal"><span class="pulse-dot"></span> Net Zero Grid</span></div>
+        </div>
+
+        <div class="glass-card kpi-card">
+          <div class="kpi-header">
+            <span>Revenue Saved</span>
+            <div class="kpi-icon" style="background: rgba(255, 179, 0, 0.15); color: #ffb300;">💰</div>
+          </div>
+          <div class="kpi-value" id="kpi-revenue-val">$84,290</div>
+          <div class="kpi-sub"><span>CO₂ Avoided:</span> <strong id="kpi-co2-val" style="color: #fff; margin-left: 4px;">1,240 T</strong></div>
+        </div>
+      </section>
+
+      <!-- TAB 1: MAIN DASHBOARD -->
+      <div id="tab-dashboard" class="tab-section">
+        <div class="charts-grid">
+          <!-- Generation vs Demand Chart -->
+          <div class="glass-card">
+            <div class="chart-card-header">
+              <h3>⚡ Live Generation Profile vs Grid Demand Curve</h3>
+              <span class="badge-pill status-optimal"><span class="pulse-dot"></span> Live Telemetry (5s)</span>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="generation-chart"></canvas>
+            </div>
+          </div>
+
+          <!-- Weather Radar & AI Recommendations -->
+          <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <div class="glass-card">
+              <div class="chart-card-header">
+                <h3>🌤️ Local Environmental Sensor Feed</h3>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; font-size: 0.9rem;">
+                <div><span style="color: var(--text-muted);">Temperature:</span> <strong id="weather-temp" style="float: right;">24.2 °C</strong></div>
+                <div><span style="color: var(--text-muted);">Wind Velocity:</span> <strong id="weather-wind" style="float: right;">11.4 m/s</strong></div>
+                <div><span style="color: var(--text-muted);">Solar GHI:</span> <strong id="weather-ghi" style="float: right;">840 W/m²</strong></div>
+                <div><span style="color: var(--text-muted);">Sky Condition:</span> <strong id="weather-cond" style="float: right; color: var(--accent-cyan);">Clear Sun</strong></div>
+              </div>
+            </div>
+
+            <div class="glass-card" style="flex: 1;">
+              <div class="chart-card-header">
+                <h3>🤖 AI Recommendation Engine</h3>
+              </div>
+              <div id="recommendations-container">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Battery Dispatch Curve -->
+        <div class="glass-card">
+          <div class="chart-card-header">
+            <h3>🔋 24-Hour BESS Charge/Discharge Schedule & Arbitrage Optimization</h3>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="battery-chart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: DIGITAL TWIN 3D -->
+      <div id="tab-digital-twin" class="tab-section" style="display: none;">
+        <div class="glass-card" style="padding: 1rem;">
+          <div class="chart-card-header" style="margin-bottom: 0.8rem;">
+            <h3>🌐 Interactive Microgrid Digital Twin - Real-time Photon & Electron Stream</h3>
+            <span class="badge-pill status-optimal"><span class="pulse-dot"></span> Canvas WebGL Engine Active</span>
+          </div>
+          <div class="digital-twin-container">
+            <div class="twin-overlay-controls">
+              <button class="btn-secondary" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;" onclick="ecoGridApp.digitalTwin.initParticles()">⚡ Pulse Flow</button>
+            </div>
+            <div class="twin-stats-badge">
+              <span>Grid Frequency: <strong>50.02 Hz</strong></span>
+              <span>•</span>
+              <span>Nodes Active: <strong>7/7</strong></span>
+            </div>
+            <canvas id="digital-twin-canvas"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: AI FORECAST WORKBENCH -->
+      <div id="tab-ai-workbench" class="tab-section" style="display: none;">
+        <div class="charts-grid">
+          <!-- Parameter Sliders -->
+          <div class="glass-card">
+            <div class="chart-card-header">
+              <h3>🎛️ AI Scenario Simulation & Stress Tester</h3>
+            </div>
+            
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>Solar Irradiance (GHI)</span>
+                <span id="val-irradiance" style="color: var(--accent-amber);">850 W/m²</span>
+              </div>
+              <input type="range" id="slider-irradiance" class="range-input" min="0" max="1200" value="850">
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>Cloud Cover Density</span>
+                <span id="val-cloud" style="color: var(--accent-cyan);">15 %</span>
+              </div>
+              <input type="range" id="slider-cloud" class="range-input" min="0" max="100" value="15">
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>Wind Velocity (Meters/Sec)</span>
+                <span id="val-wind" style="color: var(--accent-blue);">12.5 m/s</span>
+              </div>
+              <input type="range" id="slider-wind" class="range-input" min="0" max="30" step="0.5" value="12.5">
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>Ambient Air Temperature</span>
+                <span id="val-temp" style="color: var(--accent-rose);">25 °C</span>
+              </div>
+              <input type="range" id="slider-temp" class="range-input" min="-10" max="50" value="25">
+            </div>
+
+            <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(0, 242, 254, 0.05); border-radius: var(--radius-md); border: 1px solid var(--glass-border-glow);">
+              <h4 style="font-size: 0.95rem; margin-bottom: 0.4rem; color: var(--accent-cyan);">🔬 Physics Equation Model</h4>
+              <p style="font-size: 0.82rem; color: var(--text-muted); font-family: var(--font-mono);">
+                P_pv = Area × Irradiance × η_0 × [1 - 0.0035 × (T - 25)]<br>
+                P_wind = 0.5 × ρ × A × v³ × C_p
+              </p>
+            </div>
+          </div>
+
+          <!-- Scenario Chart -->
+          <div class="glass-card">
+            <div class="chart-card-header">
+              <h3>📊 Forecast Scenario Output & 95% Confidence Bounds</h3>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="forecast-scenario-chart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: BATTERY BESS -->
+      <div id="tab-battery" class="tab-section" style="display: none;">
+        <div class="glass-card" style="margin-bottom: 1.5rem;">
+          <div class="chart-card-header">
+            <h3>🔋 Battery Storage Health & Real-time Telemetry</h3>
+            <span class="badge-pill status-optimal"><span class="pulse-dot"></span> BESS Operational</span>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem; font-family: var(--font-mono);">
+            <div style="padding: 1rem; background: rgba(255,255,255,0.03); border-radius: var(--radius-md);">
+              <div style="color: var(--text-muted); font-size: 0.8rem;">State of Health (SOH)</div>
+              <div style="font-size: 1.8rem; font-weight: 800; color: var(--accent-emerald);" id="bess-soh-val">96.8%</div>
+            </div>
+            <div style="padding: 1rem; background: rgba(255,255,255,0.03); border-radius: var(--radius-md);">
+              <div style="color: var(--text-muted); font-size: 0.8rem;">Thermal Temperature</div>
+              <div style="font-size: 1.8rem; font-weight: 800; color: var(--accent-amber);" id="bess-temp-val">28.5 °C</div>
+            </div>
+            <div style="padding: 1rem; background: rgba(255,255,255,0.03); border-radius: var(--radius-md);">
+              <div style="color: var(--text-muted); font-size: 0.8rem;">System Voltage</div>
+              <div style="font-size: 1.8rem; font-weight: 800; color: var(--accent-cyan);" id="bess-volt-val">480.2 V</div>
+            </div>
+            <div style="padding: 1rem; background: rgba(255,255,255,0.03); border-radius: var(--radius-md);">
+              <div style="color: var(--text-muted); font-size: 0.8rem;">Total Life Cycles</div>
+              <div style="font-size: 1.8rem; font-weight: 800; color: #fff;" id="bess-cycles-val">1,420</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="chart-card-header">
+            <h3>⚙️ BESS Dispatch Strategy & Target Reserve Controls</h3>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+            <div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>Minimum Target Reserve %</span>
+                  <span id="val-reserve-pct" style="color: var(--accent-emerald);">20 %</span>
+                </div>
+                <input type="range" id="slider-reserve-pct" class="range-input" min="10" max="50" value="20">
+              </div>
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1.2rem;">
+                Defines safety power buffer reserve to maintain emergency critical infrastructure load protection during severe blackout events.
+              </p>
+              <button id="save-bess-settings-btn" class="btn-primary" style="padding: 0.6rem 1.2rem; font-size: 0.88rem;">💾 Save BESS Parameters</button>
+            </div>
+
+            <div>
+              <label style="display: block; font-size: 0.9rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.5rem;">Automated Dispatch Strategy</label>
+              <select id="bess-dispatch-mode" style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: var(--radius-md); color: #fff; outline: none; margin-bottom: 1rem;">
+                <option value="AUTO">AI Economic Arbitrage (Auto Charge Off-Peak / Discharge Peak)</option>
+                <option value="FORCED_CHARGE">Forced Fast Charge (Grid Emergency Pre-Charge)</option>
+                <option value="GRID_RESERVE">Maximum Reserve Hold (Static Emergency Backup)</option>
+              </select>
+              <div style="font-size: 0.85rem; color: var(--text-muted); padding: 0.8rem; background: rgba(0,242,254,0.04); border-radius: var(--radius-sm); border: 1px solid var(--glass-border);">
+                ⚡ Current Mode: <strong id="bess-mode-status" style="color: var(--accent-cyan);">AI Economic Arbitrage</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: ANALYTICS & REPORTS -->
+      <div id="tab-analytics" class="tab-section" style="display: none;">
+        <div class="glass-card" style="margin-bottom: 1.5rem;">
+          <div class="chart-card-header">
+            <h3>📑 ESG & Renewable Grid Energy Compliance Report Generator</h3>
+            <div style="display: flex; gap: 0.8rem;">
+              <button id="export-csv-btn" class="btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">📊 Export Telemetry CSV</button>
+              <button id="export-pdf-btn" class="btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">📥 Generate PDF Audit Report</button>
+            </div>
+          </div>
+          <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Generates automated grid performance, carbon offset verifications, and financial savings summaries for regulatory audits.</p>
+          
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem;">
+            <div style="padding: 1.2rem; background: rgba(255,255,255,0.03); border-radius: var(--radius-md); border: 1px solid var(--glass-border);">
+              <div style="color: var(--text-muted); font-size: 0.8rem;">Clean Generation Total</div>
+              <div style="font-size: 1.6rem; font-weight: 700; color: var(--accent-cyan); margin-top: 0.3rem;">1,034.4 MWh</div>
+              <div style="font-size: 0.78rem; color: var(--accent-emerald); margin-top: 0.2rem;">▲ 12.4% vs last month</div>
+            </div>
+            <div style="padding: 1.2rem; background: rgba(255,255,255,0.03); border-radius: var(--radius-md); border: 1px solid var(--glass-border);">
+              <div style="color: var(--text-muted); font-size: 0.8rem;">Carbon Offsets Verified</div>
+              <div style="font-size: 1.6rem; font-weight: 700; color: var(--accent-emerald); margin-top: 0.3rem;">1,240.5 Tons</div>
+              <div style="font-size: 0.78rem; color: var(--accent-emerald); margin-top: 0.2rem;">Verified by EPA Schema</div>
+            </div>
+            <div style="padding: 1.2rem; background: rgba(255,255,255,0.03); border-radius: var(--radius-md); border: 1px solid var(--glass-border);">
+              <div style="color: var(--text-muted); font-size: 0.8rem;">Arbitrage Revenue Earned</div>
+              <div style="font-size: 1.6rem; font-weight: 700; color: var(--accent-amber); margin-top: 0.3rem;">$84,290.00</div>
+              <div style="font-size: 0.78rem; color: var(--accent-emerald); margin-top: 0.2rem;">Peak export arbitrage</div>
+            </div>
+            <div style="padding: 1.2rem; background: rgba(255,255,255,0.03); border-radius: var(--radius-md); border: 1px solid var(--glass-border);">
+              <div style="color: var(--text-muted); font-size: 0.8rem;">Grid Reliability Index</div>
+              <div style="font-size: 1.6rem; font-weight: 700; color: #fff; margin-top: 0.3rem;">99.98%</div>
+              <div style="font-size: 0.78rem; color: var(--accent-cyan); margin-top: 0.2rem;">Zero blackout incidents</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6: ADMIN PANEL -->
+      <div id="tab-admin" class="tab-section" style="display: none;">
+        <div class="glass-card" style="margin-bottom: 1.5rem;">
+          <div class="chart-card-header">
+            <h3>⚙️ Platform Security & Role-Based Access Control</h3>
+            <button id="add-user-modal-btn" class="btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">➕ Add User / Engineer</button>
+          </div>
+          <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; color: var(--text-main); font-size: 0.9rem;">
+              <thead>
+                <tr style="border-bottom: 1px solid var(--glass-border); text-align: left; color: var(--text-muted);">
+                  <th style="padding: 0.8rem;">User Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Organization</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-user-table-body">
+                <!-- Dynamically Populated by JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 7: REFERENCES & DATA SOURCES -->
+      <div id="tab-references" class="tab-section" style="display: none;">
+        <div class="glass-card" style="margin-bottom: 1.5rem;">
+          <div class="chart-card-header">
+            <h3>📚 Academic References, Datasets & Physical Models</h3>
+          </div>
+          <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+            EcoGrid AI synthesizes physics-based aerodynamic and photovoltaic mathematical models with real-time meteorological API telemetry feeds:
+          </p>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+            <div style="padding: 1.2rem; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: var(--radius-md);">
+              <h4 style="color: var(--accent-cyan); font-size: 1.1rem; margin-bottom: 0.5rem;">1. OpenWeather API Feed</h4>
+              <p style="font-size: 0.88rem; color: var(--text-muted);">Provides live local meteorological data including Global Horizontal Irradiance (GHI), cloud density %, ambient air temperature, and wind velocity vectors.</p>
+            </div>
+
+            <div style="padding: 1.2rem; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: var(--radius-md);">
+              <h4 style="color: var(--accent-amber); font-size: 1.1rem; margin-bottom: 0.5rem;">2. NASA POWER API Dataset</h4>
+              <p style="font-size: 0.88rem; color: var(--text-muted);">Prediction Of Worldwide Energy Resources (POWER) solar surface radiation and meteorology datasets for historical baseline regression training.</p>
+            </div>
+
+            <div style="padding: 1.2rem; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: var(--radius-md);">
+              <h4 style="color: var(--accent-blue); font-size: 1.1rem; margin-bottom: 0.5rem;">3. IEC 61400-12-1 Wind Standard</h4>
+              <p style="font-size: 0.88rem; color: var(--text-muted);">Wind Turbine Power Performance Measurements standard governing aerodynamic kinetic energy conversion: <code>P = 0.5 &middot; &rho; &middot; A &middot; v&sup3; &middot; C_p</code>.</p>
+            </div>
+
+            <div style="padding: 1.2rem; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: var(--radius-md);">
+              <h4 style="color: var(--accent-emerald); font-size: 1.1rem; margin-bottom: 0.5rem;">4. Sandia Photovoltaic Model (SAPM)</h4>
+              <p style="font-size: 0.88rem; color: var(--text-muted);">Sandia National Laboratories PV array thermal degradation model calculating temperature coefficient losses above 25&deg;C standard test conditions.</p>
+            </div>
+
+            <div style="padding: 1.2rem; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: var(--radius-md);">
+              <h4 style="color: var(--accent-purple); font-size: 1.1rem; margin-bottom: 0.5rem;">5. NREL System Advisor Model (SAM)</h4>
+              <p style="font-size: 0.88rem; color: var(--text-muted);">National Renewable Energy Laboratory benchmark algorithms for Battery Energy Storage System (BESS) State-of-Charge (SoC %) linear optimization and degradation modeling.</p>
+            </div>
+
+            <div style="padding: 1.2rem; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: var(--radius-md);">
+              <h4 style="color: var(--accent-rose); font-size: 1.1rem; margin-bottom: 0.5rem;">6. IEEE 1547-2018 Interconnection Standard</h4>
+              <p style="font-size: 0.88rem; color: var(--text-muted);">IEEE Standard for Interconnection and Interoperability of Distributed Energy Resources with Associated Electric Power Systems Interfaces.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- App Footer -->
+      <footer style="margin-top: 3rem; padding: 1.8rem; text-align: center; border-top: 1px solid var(--glass-border); color: var(--text-muted); font-size: 0.95rem;">
+        Crafted with ⚡ by <strong style="color: var(--accent-cyan); font-weight: 700;">Shreeya</strong> | EcoGrid AI Renewable Energy Optimization Platform &copy; 2026
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- AUTH MODAL -->
+  <div id="auth-modal" class="modal-overlay">
+    <div class="modal-card">
+      <button id="close-auth-modal" class="modal-close">&times;</button>
+      <h2 style="font-size: 1.5rem; margin-bottom: 0.4rem;">⚡ EcoGrid AI Portal</h2>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Sign in with your enterprise engineer or admin credentials.</p>
+      
+      <form id="auth-form">
+        <div style="margin-bottom: 1rem;">
+          <label style="display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.3rem;">Email Address</label>
+          <input type="email" id="auth-email" value="admin@ecogrid.ai" required style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: var(--radius-md); color: #fff; outline: none;">
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <label style="display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.3rem;">Password</label>
+          <input type="password" id="auth-password" value="admin123" required style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: var(--radius-md); color: #fff; outline: none;">
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">Sign In to EcoGrid AI</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADD USER MODAL -->
+  <div id="add-user-modal" class="modal-overlay">
+    <div class="modal-card">
+      <button id="close-user-modal" class="modal-close">&times;</button>
+      <h2 style="font-size: 1.4rem; margin-bottom: 0.4rem;">➕ Add User / Grid Engineer</h2>
+      <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.2rem;">Register new personnel to the EcoGrid control network.</p>
+      
+      <form id="add-user-form">
+        <div style="margin-bottom: 0.8rem;">
+          <label style="display: block; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.2rem;">Full Name</label>
+          <input type="text" id="reg-name" required placeholder="e.g. Sarah Connor" style="width: 100%; padding: 0.65rem; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: var(--radius-md); color: #fff; outline: none;">
+        </div>
+
+        <div style="margin-bottom: 0.8rem;">
+          <label style="display: block; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.2rem;">Email Address</label>
+          <input type="email" id="reg-email" required placeholder="sarah@ecogrid.ai" style="width: 100%; padding: 0.65rem; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: var(--radius-md); color: #fff; outline: none;">
+        </div>
+
+        <div style="margin-bottom: 0.8rem;">
+          <label style="display: block; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.2rem;">Password</label>
+          <input type="password" id="reg-password" required placeholder="••••••••" style="width: 100%; padding: 0.65rem; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: var(--radius-md); color: #fff; outline: none;">
+        </div>
+
+        <div style="margin-bottom: 1.2rem;">
+          <label style="display: block; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.2rem;">Role Access</label>
+          <select id="reg-role" style="width: 100%; padding: 0.65rem; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: var(--radius-md); color: #fff; outline: none;">
+            <option value="Grid Engineer">Grid Engineer</option>
+            <option value="Utility Admin">Utility Admin</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Dynamic Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- JS Entry Script -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
+

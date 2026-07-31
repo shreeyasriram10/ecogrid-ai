@@ -1,0 +1,47 @@
+/* ==========================================================================
+   ⚡ EcoGrid AI - Digital Twin Microgrid Canvas Styling
+   ========================================================================== */
+
+.digital-twin-container {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  background: radial-gradient(circle at center, #0c1220 0%, #05070b 100%);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--glass-border-glow);
+  overflow: hidden;
+  box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.8), var(--glow-cyan);
+}
+
+#digital-twin-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.twin-overlay-controls {
+  position: absolute;
+  top: 1.2rem;
+  left: 1.2rem;
+  display: flex;
+  gap: 0.8rem;
+  z-index: 10;
+}
+
+.twin-stats-badge {
+  position: absolute;
+  bottom: 1.2rem;
+  right: 1.2rem;
+  background: var(--bg-card);
+  backdrop-filter: var(--glass-blur);
+  padding: 0.8rem 1.4rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent-cyan);
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  z-index: 10;
+}

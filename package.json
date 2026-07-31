@@ -1,0 +1,32 @@
+{
+  "name": "ecogrid-ai",
+  "version": "1.0.0",
+  "description": "⚡ EcoGrid AI - AI-Powered Renewable Energy Optimization SaaS Platform",
+  "main": "server/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js"
+  },
+  "keywords": [
+    "renewable-energy",
+    "ai",
+    "solar-forecasting",
+    "wind-energy",
+    "battery-optimization",
+    "grid-balancing",
+    "digital-twin",
+    "smart-city"
+  ],
+  "author": "EcoGrid AI Team",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.2.0",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2"
+  }
+}
