@@ -168,4 +168,4 @@ Built by [Shreeya S](https://github.com/shreeyasriram10). `package.json` lists t
 
 ## License
 
-License: not yet specified. (`package.json` says MIT, but there is no LICENSE file.)
+License: [MIT](LICENSE).
